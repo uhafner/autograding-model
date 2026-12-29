@@ -695,7 +695,7 @@ class AutoGradingRunnerITest extends ResourceTest {
                         "=> Cyclomatic Complexity: 355",
                         "=> Cognitive Complexity: 172",
                         "=> Non Commenting Source Statements: 1200",
-                        "=> N-Path Complexity: 432",
+                        "=> NPATH Complexity: 432",
                         "Autograding score - 191 of 500 (38%)");
 
         verifyLoggingOfGrading(score);
@@ -745,7 +745,7 @@ class AutoGradingRunnerITest extends ResourceTest {
                         "=> Cyclomatic Complexity: 355",
                         "=> Cognitive Complexity: 172",
                         "=> Non Commenting Source Statements: 1200",
-                        "=> N-Path Complexity: 432")
+                        "=> NPATH Complexity: 432")
                 .doesNotContain("Autograding score");
 
         verifyLoggingOfGrading(score);
@@ -1092,8 +1092,8 @@ class AutoGradingRunnerITest extends ResourceTest {
                         "=> Cyclomatic Complexity: <n/a> [Whole Project]",
                         "-> Cognitive Complexity Total: <none> [Whole Project]",
                         "=> Cognitive Complexity: <n/a> [Whole Project]",
-                        "-> N-Path Complexity Total: <none> [Whole Project]",
-                        "=> N-Path Complexity: <n/a> [Whole Project]",
+                        "-> NPATH Complexity Total: <none> [Whole Project]",
+                        "=> NPATH Complexity: <n/a> [Whole Project]",
                         "-> Lines of Code Total: 10 [Whole Project]",
                         "=> Lines of Code: 10 · ↓5 · ↑5 [Whole Project]",
                         "-> Non Commenting Source Statements Total: 2 [Whole Project]",
@@ -1112,7 +1112,7 @@ class AutoGradingRunnerITest extends ResourceTest {
                 .contains(
                         "|:cyclone:|Cyclomatic Complexity|Whole Project|-|-|-|-|-",
                         "|:thought_balloon:|Cognitive Complexity|Whole Project|-|-|-|-|-",
-                        "|:loop:|N-Path Complexity|Whole Project|-|-|-|-|-",
+                        "|:loop:|NPATH Complexity|Whole Project|-|-|-|-|-",
                         "|:straight_ruler:|Lines of Code|Whole Project|10|5|5|5.00|5",
                         "|:memo:|Non Commenting Source Statements|Whole Project|2|1|1|1.00|1",
                         "|:link:|Class Cohesion|Whole Project|0.00%|0.00%|0.00%|0.00%|0.00%",
