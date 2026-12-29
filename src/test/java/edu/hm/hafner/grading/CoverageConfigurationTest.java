@@ -6,6 +6,7 @@ import static edu.hm.hafner.grading.assertions.Assertions.assertThatExceptionOfT
 
 import edu.hm.hafner.coverage.Metric;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Stream;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import nl.jqno.equalsverifier.Warning;
@@ -322,7 +323,7 @@ class CoverageConfigurationTest extends AbstractConfigurationTest {
     }
 
     private String getMetricName(final Metric metric) {
-        return StringUtils.lowerCase(metric.name());
+        return StringUtils.lowerCase(metric.name(), Locale.ENGLISH);
     }
 
     private void verifyLastConfiguration(final CoverageConfiguration configuration) {
