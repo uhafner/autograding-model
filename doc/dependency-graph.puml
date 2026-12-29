@@ -6,7 +6,7 @@ skinparam rectangle {
   BackgroundColor<<runtime>> lightBlue
   BackgroundColor<<provided>> lightGray
 }
-rectangle "analysis-model\n\n14.22.0" as edu_hm_hafner_analysis_model_jar
+rectangle "analysis-model\n\n14.23.0" as edu_hm_hafner_analysis_model_jar
 rectangle "spotbugs\n\n4.10.5" as com_github_spotbugs_spotbugs_jar
 rectangle "asm\n\n9.11" as org_ow2_asm_asm_jar
 rectangle "asm-analysis\n\n9.11" as org_ow2_asm_asm_analysis_jar
