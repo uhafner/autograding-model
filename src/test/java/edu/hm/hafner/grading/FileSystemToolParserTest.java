@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
+import org.junitpioneer.jupiter.DefaultLocale;
 
 class FileSystemToolParserTest {
     private static final String CONFIGURATION = """
@@ -181,6 +182,34 @@ class FileSystemToolParserTest {
                         .map(Map::keySet)
                         .flatMap(Collection::stream))
                 .containsExactlyInAnyOrder(147, 29);
+    }
+
+    @Test
+    @DefaultLocale("tr-TR")
+    void shouldFindCoverageParserIndependentlyOfDefaultLocale() {
+        var log = new FilteredLog("Errors");
+        var pit = CoverageConfiguration.from(COVERAGE_CONFIGURATION)
+                .get(1)
+                .getTools()
+                .get(0);
+
+        var node = new FileSystemToolParser().readNode(pit, NO_DELTA_REPORTS, NO_DELTA_REPORTS, log);
+
+        assertThat(node.getAllFileNodes()).isNotEmpty();
+        assertThat(log.getErrorMessages()).isEmpty();
+    }
+
+    @Test
+    @DefaultLocale("tr-TR")
+    void shouldCreateMetricNamesIndependentlyOfDefaultLocale() {
+        var score = new AggregatedScore(new FilteredLog("Errors"));
+
+        score.gradeAnalysis(
+                new FileSystemToolParser(),
+                AnalysisConfiguration.from(CONFIGURATION.replace("\"Style\"", "\"Issues\"")),
+                NO_DELTA_REPORTS);
+
+        assertThat(score.getMetrics(Scope.PROJECT)).containsKey("issues").doesNotContainKey("ıssues");
     }
 
     private void assertFileNodes(final List<FileNode> fileNodes) {

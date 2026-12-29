@@ -124,7 +124,7 @@ public final class QualityGatesConfiguration {
         }
 
         private QualityGate.Criticality parseCriticality(final String criticalityStr) {
-            return QualityGate.Criticality.valueOf(criticalityStr.toUpperCase(Locale.ROOT));
+            return QualityGate.Criticality.valueOf(criticalityStr.toUpperCase(Locale.ENGLISH));
         }
 
         private String generateDisplayName() {

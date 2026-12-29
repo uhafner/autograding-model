@@ -94,7 +94,7 @@ final class FileSystemToolParser implements ToolParser {
             final String excludedDirectory,
             final FilteredLog log) {
         var registry = new edu.hm.hafner.coverage.registry.ParserRegistry();
-        var parser = registry.get(StringUtils.upperCase(tool.getId()), ProcessingMode.IGNORE_ERRORS);
+        var parser = registry.get(StringUtils.upperCase(tool.getId(), Locale.ENGLISH), ProcessingMode.IGNORE_ERRORS);
         var scope = tool.getScope();
 
         var nodes = new ArrayList<Node>();

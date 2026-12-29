@@ -452,8 +452,8 @@ public final class AggregatedScore implements Serializable {
         }
         if (hasAnalysis()) {
             getAnalysisScores().stream()
-                    .forEach(score ->
-                            statistics.add(score.getSize(), score.getScope(), StringUtils.lowerCase(score.getName())));
+                    .forEach(score -> statistics.add(
+                            score.getSize(), score.getScope(), StringUtils.lowerCase(score.getName(), Locale.ENGLISH)));
             getAnalysisScores().stream()
                     .map(Score::getSubScores)
                     .flatMap(Collection::stream)
