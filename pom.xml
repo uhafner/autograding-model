@@ -225,6 +225,12 @@
                   <methodName>add.*</methodName>
                   <justification>These methods were never part oth the API.</justification>
                 </item>
+                <item>
+                  <ignore>true</ignore>
+                  <code>java.field.enumConstantOrderChanged</code>
+                  <classQualifiedName>edu.hm.hafner.coverage.Metric</classQualifiedName>
+                  <justification>The ordinal of a metric is not part of the API.</justification>
+                </item>
               </differences>
             </revapi.differences>
           </analysisConfiguration>
